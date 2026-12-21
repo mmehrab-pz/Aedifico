@@ -7,9 +7,8 @@ import {
   NavigationMenu,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuItem
+  NavigationMenuItem,
 } from "@/components/ui/navigation-menu";
-
 
 export default function Navbar() {
   return (
@@ -18,13 +17,11 @@ export default function Navbar() {
         {navLinks.map((link, i) => {
           return (
             <NavigationMenuItem key={i}>
-              <NavigationMenuLink asChild>
-                <Link
-                  href={link.href}
-                  className={"capitalize text-white text-[15px]"}
-                >
-                  {link.title}
-                </Link>
+              <NavigationMenuLink
+                render={<Link href={link.href} />}
+                className="capitalize text-white text-[15px]"
+              >
+                {link.title}
               </NavigationMenuLink>
             </NavigationMenuItem>
           );
