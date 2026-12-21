@@ -1,3 +1,4 @@
+'use client'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { Search, Settings, User } from "lucide-react";

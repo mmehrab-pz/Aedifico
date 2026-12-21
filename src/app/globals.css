@@ -124,10 +124,34 @@
   body {
     @apply bg-background text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .test {
+    color: transparent;
+    background-clip: text !important;
+    background: linear-gradient(
+      90deg,
+      oklab(76.84100000000001% -0.14447 0.15848) 0%,
+      rgba(83, 237, 227, 1) 100%
+    );
+  }
+  .puls {
+    width: 90%;
+    height: 80%;
+    position: absolute;
+    background-color: oklab(76.84100000000001% -0.14447 0.15848 / 0.5);
+    filter: blur(64px);
+    bottom: -70%;
+    left: 4%;
+    border-radius: 50%;
+    animation: puls 2s infinite alternate;
   }
 }
