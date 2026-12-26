@@ -98,7 +98,7 @@ export default function LoginForm() {
               </Field>
               <FieldDescription className="text-center">
                 Don&apos;t have an account?{" "}
-                <Link href={"/signup"}>Sign up</Link>
+                <Link href={"/register"}>Sign up</Link>
               </FieldDescription>
             </FieldGroup>
           </form>
