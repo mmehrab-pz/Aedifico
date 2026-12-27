@@ -31,7 +31,7 @@ export default function ConnectInfo() {
             <div
               key={i}
               onClick={copyText}
-              className="border border-white/10 rounded-[10px] flex items-center px-2.5 py-3 hover:bg-[#99ff00] hover:text-black hover:ml-5 transition-all duration-250 ease-in mb-2.5"
+              className="border cursor-pointer border-white/10 rounded-[10px] flex items-center px-2.5 py-3 hover:bg-[#99ff00] hover:text-black hover:ml-5 transition-all duration-250 ease-in mb-2.5"
             >
               <span>
                 <Icon />
