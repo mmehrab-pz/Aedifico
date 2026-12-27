@@ -1,7 +1,22 @@
+"use client";
+
 import React from "react";
+
 import { connectList } from "@/config/navigation";
+import { toast } from "sonner";
 
 export default function ConnectInfo() {
+  const copyText = async (e) => {
+    const text = e.currentTarget.innerText;
+
+    try {
+      await navigator.clipboard.writeText(text);
+
+      toast.success("Text copied to clipboard.");
+    } catch (error) {
+      toast.error("Failed to copy text.");
+    }
+  };
   return (
     <>
       <h3 className="capitalize text-3xl">contact us</h3>
@@ -15,6 +30,7 @@ export default function ConnectInfo() {
           return (
             <div
               key={i}
+              onClick={copyText}
               className="border border-white/10 rounded-[10px] flex items-center px-2.5 py-3 hover:bg-[#99ff00] hover:text-black hover:ml-5 transition-all duration-250 ease-in mb-2.5"
             >
               <span>
