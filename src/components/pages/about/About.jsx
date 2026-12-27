@@ -5,7 +5,7 @@ export default function About() {
   return (
     <div className="border border-white/10 w-[90%] lg:w-[80%] rounded-2xl bg-black/30 backdrop-blur-xl py-7">
       <h2 className="text-center capitalize text-4xl mb-5">
-        Where Ideas Take <br /> Shape and Become{" "}
+        Where Ideas Take <br /> Shape and Become
         <span className="test">Reality</span>.
       </h2>
       <div className="mt-10 w-full flex items-center flex-wrap">
@@ -41,7 +41,9 @@ export default function About() {
         </section>
       </div>
       <div className="w-full mt-10 flex justify-center">
-        <p className="text-center text-[13px] text-white/50">© 2026 Aedifico. All rights reserved. Created by Mehrab Poorzakaria.</p>
+        <p className="text-center text-[13px] text-white/50">
+          © 2026 Aedifico. All rights reserved. Created by Mehrab Poorzakaria.
+        </p>
       </div>
     </div>
   );

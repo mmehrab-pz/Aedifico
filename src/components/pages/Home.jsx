@@ -12,7 +12,7 @@ export default function Home() {
         manage every page from a single powerful platform.
       </p>
       <div className="flex gap-2">
-        <Button size="lg" className={"text-[18px] p-4 py-5 mt-10 capitalize bg-[#66A703]"}>
+        <Button size="lg" className={"text-[18px] p-4 py-5 mt-10 capitalize bg-[#99ff00]"}>
           click to start
         </Button>
         <Button
