@@ -3,7 +3,7 @@ import { Button } from "../ui/button";
 
 export default function Home() {
   return (
-    <div className="w-[80%] mx-auto relative z-10 flex flex-col items-center justify-center mt-30">
+    <div className="w-[80%] mx-auto relative z-10 flex flex-col items-center justify-center">
       <h2 className="text-[92px] font-medium text-center text-white">
         Structure Ideas <br /> Into <span className="test">Reality</span>
       </h2>

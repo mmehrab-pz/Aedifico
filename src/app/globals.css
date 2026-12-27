@@ -154,4 +154,7 @@
     border-radius: 50%;
     animation: puls 2s infinite alternate;
   }
+  .br{
+    border: 1px solid white !important;
+  }
 }

@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased "font-sans", ${inter.variable}`}
     >
-      <body className="h-vh flex flex-col bg-background overflow-hidden">
+      <body className="h-screen flex flex-col bg-background overflow-hidden">
         <ThemeProvider>
           {children}
           <Toaster />

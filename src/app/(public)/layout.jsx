@@ -9,7 +9,7 @@ export default function PublicLayout({ children }) {
         <source src="/vid/hero_bg.mp4" type="video/mp4" />
       </video>
       <Header></Header>
-      <main className="">{children}</main>
+      <main className="*:relative h-full flex items-center justify-center">{children}</main>
       <Puls />
     </>
   );
