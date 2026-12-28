@@ -30,7 +30,7 @@ export default function About() {
         <section className="w-full px-5 lg:w-1/2">
           <figure className="flex overflow-hidden">
             <Image
-              src="/images/Workspace.png"
+              src="/images/Workspace.webp"
               alt="Image"
               className="inset-0 w-full object-contain rounded-2xl"
               width={3000}

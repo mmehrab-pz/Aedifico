@@ -104,7 +104,7 @@ export default function LoginForm() {
           </form>
           <div className="relative hidden bg-muted md:block">
             <Image
-              src="/images/mountains.jpg"
+              src="/images/mountains.webp"
               alt="Image"
               className="absolute inset-0 h-full w-full object-cover "
               width={3000}

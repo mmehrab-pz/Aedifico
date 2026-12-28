@@ -162,7 +162,7 @@ export default function RegisterForm() {
 
           <div className="relative hidden bg-muted md:block">
             <Image
-              src="/images/liquid.jpg"
+              src="/images/liquid.webp"
               alt="Image"
               className="absolute inset-0 h-full w-full object-cover "
               width={5000}
