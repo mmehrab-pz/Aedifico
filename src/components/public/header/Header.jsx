@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import Navbar from "./Navbar";
 import { AvatarDropdown } from "./AvatarDropdown";
@@ -8,10 +8,16 @@ import RegisterBtn from "./RegisterBtn";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { navLinks } from "@/config/navigation";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import useAuth from "@/hooks/auth/useAuth";
 
 export default function Header() {
-  const [user, setUser] = useState()
+  const { isAuthenticated, isLoading } = useAuth();
   return (
     <header
       className={
@@ -25,22 +31,35 @@ export default function Header() {
         <Navbar />
       </nav>
       <div className="flex items-center gap-2">
-        {user ? (
+        {isLoading ? null : isAuthenticated ? (
           <AvatarDropdown />
         ) : (
           <div className="flex gap-1">
-            <LoginBtn></LoginBtn>
+            <LoginBtn />
             <RegisterBtn />
           </div>
         )}
         <div className="md:hidden">
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="Open navigation menu" className="border-white/15 bg-black/40 text-white" />}>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                  className="border-white/15 bg-black/40 text-white"
+                />
+              }
+            >
               <Menu />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-40">
               {navLinks.map((link) => (
-                <DropdownMenuItem key={link.href} render={<Link href={link.href} />} className="cursor-pointer capitalize">
+                <DropdownMenuItem
+                  key={link.href}
+                  render={<Link href={link.href} />}
+                  className="cursor-pointer capitalize"
+                >
                   {link.title}
                 </DropdownMenuItem>
               ))}
