@@ -18,10 +18,12 @@ import { useState } from "react";
 import useLogin from "@/hooks/auth/useLogin";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import useAuth from "@/hooks/auth/useAuth";
 
 export default function LoginForm() {
   const router = useRouter();
   const { login, loading, error } = useLogin();
+  const { setLoggedInUser } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [data, setData] = useState({
     email: "",
@@ -43,7 +45,14 @@ export default function LoginForm() {
 
       return;
     }
+    const safeUser = {
+      id: result.user.id,
+      username: result.user.username,
+      email: result.user.email,
+    };
 
+    setLoggedInUser(safeUser);
+    
     setData({
       email: "",
       password: "",
@@ -132,7 +141,9 @@ export default function LoginForm() {
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     aria-controls="password"
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((previous) => !previous)}

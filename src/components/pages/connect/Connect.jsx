@@ -3,7 +3,7 @@ import ConnectInfo from "./ConnectInfo";
 
 export default function Connect() {
   return (
-    <article className="relative z-10 max-h-[calc(100dvh-5rem)] w-[90%] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-black/50 px-6 py-8 text-white shadow-2xl backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-10 sm:py-10 lg:px-14">
+    <article className="relative z-10 max-h-[calc(100dvh-5rem)] w-[90%] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-black/50 px-6 py-8 text-white shadow-2xl backdrop-blur-xl scrollbar-none [&::-webkit-scrollbar]:hidden sm:px-10 sm:py-10 lg:px-14">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ConnectInfo />
         <ConnectForm />
