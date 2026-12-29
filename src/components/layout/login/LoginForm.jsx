@@ -68,17 +68,17 @@ export default function LoginForm() {
   return (
     <div
       className={
-        "flex flex-col gap-6 relative z-10 w-[90%] md:w-[95%] lg:w-[80%] xl:w-[50%]"
+        "relative z-10 m-auto flex w-full max-w-4xl flex-col gap-4"
       }
     >
-      <Card className="overflow-hidden p-0">
+      <Card className="overflow-hidden rounded-2xl border border-white/10 p-0 shadow-2xl">
         <CardContent className="grid p-0 md:grid-cols-2 ">
-          <form onSubmit={loginSubmit} className="p-6 md:p-8">
+          <form onSubmit={loginSubmit} className="min-w-0 p-5 sm:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Welcome back</h1>
                 <p className="text-balance text-muted-foreground">
-                  Login to your Acme Inc account
+                  Login to your Aedifico account
                 </p>
               </div>
               <Button

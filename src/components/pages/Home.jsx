@@ -3,22 +3,22 @@ import { Button } from "../ui/button";
 
 export default function Home() {
   return (
-    <div className="w-[80%] mx-auto relative z-10 flex flex-col items-center justify-center">
-      <h2 className="text-[92px] font-medium text-center text-white">
+    <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-10">
+      <h1 className="text-center text-5xl font-medium leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-8xl">
         Structure Ideas <br /> Into <span className="test">Reality</span>
-      </h2>
-      <p className={"text-[20px] w-[40%] text-center mt-10 text-white"}>
+      </h1>
+      <p className="mt-6 max-w-xl text-center text-base leading-7 text-white/75 sm:mt-8 sm:text-lg">
         Create modern websites faster with Aedifico. Design, structure, and
         manage every page from a single powerful platform.
       </p>
-      <div className="flex gap-2">
-        <Button size="lg" className={"text-[18px] p-4 py-5 mt-10 capitalize bg-[#99ff00]"}>
+      <div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+        <Button size="lg" className="h-11 bg-[#99ff00] px-6 text-base capitalize text-black hover:bg-[#b3ff40]">
           click to start
         </Button>
         <Button
           size="lg"
           variant="secondary"
-          className={"text-[18px] p-4 py-5 mt-10 capitalize"}
+          className="h-11 px-6 text-base capitalize"
         >
           github repository
         </Button>
