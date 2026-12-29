@@ -1,50 +1,45 @@
 import Image from "next/image";
-import React from "react";
 
 export default function About() {
   return (
-    <div className="border border-white/10 w-[90%] lg:w-[80%] rounded-2xl bg-black/30 backdrop-blur-xl py-7">
-      <h2 className="text-center capitalize text-4xl mb-5">
-        Where Ideas Take <br /> Shape and Become
-        <span className="test">Reality</span>.
-      </h2>
-      <div className="mt-10 w-full flex items-center flex-wrap">
-        <section className="w-full px-5 lg:w-1/2">
-          <p className="text-center leading-7 text-white/90">
-            Aedifico is a modern platform designed to make website creation
-            faster, simpler, and more efficient. It brings everything you need
-            to design, structure, and manage your website together in one
-            powerful workspace. Building a website shouldn't be a complicated or
-            time-consuming process. Aedifico aims to simplify the entire
-            experience by providing an organized environment where you can
-            create pages, manage content, and shape your website around your
-            vision — all without unnecessary complexity. Whether you're starting
-            from scratch or managing an existing project, Aedifico gives you the
-            flexibility and tools to build your digital presence with greater
-            control and efficiency. Our vision is to make website development
-            more accessible, flexible, and intuitive, helping creators and
-            developers spend less time managing complexity and more time
-            bringing their ideas to life.
+    <article className="relative z-10 max-h-[calc(100dvh-5rem)] w-[90%] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-black/50 px-6 py-8 text-white shadow-2xl backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-10 sm:py-10 lg:px-14">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-[#99ff00]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#99ff00]" />
+            About Aedifico
           </p>
-        </section>
-        <section className="w-full px-5 lg:w-1/2">
-          <figure className="flex overflow-hidden">
-            <Image
-              src="/images/Workspace.webp"
-              alt="Image"
-              className="inset-0 w-full object-contain rounded-2xl"
-              width={3000}
-              height={2000}
-              loading="eager"
-            />
-          </figure>
-        </section>
+          <h1 className="max-w-xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            Where ideas take shape and become <span className="test">reality.</span>
+          </h1>
+          <div className="mt-7 space-y-4 text-sm leading-7 text-white/70 sm:text-base">
+            <p>
+              Aedifico is a platform in development, designed to make building
+              and managing websites simpler and more organized.
+            </p>
+            <p>
+              The vision is to bring pages and content together in one workspace,
+              helping creators spend less time managing complexity and more time
+              bringing their ideas to life.
+            </p>
+          </div>
+        </div>
+
+        <figure className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+          <Image
+            src="/images/Workspace.webp"
+            alt="A creative workspace"
+            className="aspect-[4/3] w-full object-cover"
+            width={3000}
+            height={2000}
+            sizes="(max-width: 1024px) 90vw, 40vw"
+          />
+        </figure>
       </div>
-      <div className="w-full mt-10 flex justify-center">
-        <p className="text-center text-[13px] text-white/50">
-          © 2026 Aedifico. All rights reserved. Created by Mehrab Poorzakaria.
-        </p>
+
+      <div className="mt-8 border-t border-white/10 pt-5 text-center text-xs text-white/40 sm:mt-10">
+        © 2026 Aedifico. All rights reserved. Created by Mehrab Poorzakaria.
       </div>
-    </div>
+    </article>
   );
 }
