@@ -1,27 +1,58 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
+
+const USERS_API_URL =
+  "https://690df677bd0fefc30a02fc79.mockapi.io/users";
 
 export default function useLogin() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const response = await fetch("https://api.mockapi.com/api/v1/users");
-        if (!response.ok) {
-          throw new Error(`Request failed with status: ${response.status}`);
-        }
-        const result = await response.json();
-        setUsers(result);
-      } catch (error) {
-        console.error("API Error:", error);
-        setError(error.message || "Something went wrong");
-      } finally {
-        setLoading(false);
+  const login = async ({ email, password }) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(USERS_API_URL);
+
+      if (!response.ok) {
+        throw new Error(
+          `Failed to retrieve users. Error code: ${response.status}`
+        );
       }
-    };
-    fetchUsers()
-  }, [url]);
-  return {users,loading,error};
+
+      const users = await response.json();
+
+      const user = users.find(
+        (item) =>
+          item.email === email &&
+          item.password === password
+      );
+
+      if (!user) {
+        throw new Error("The email or password is incorrect.");
+      }
+
+      return {
+        user,
+        error: null,
+      };
+    } catch (error) {
+      const message = error.message || "An error occurred.";
+
+      setError(message);
+
+      return {
+        user: null,
+        error: message,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    login,
+    loading,
+    error,
+  };
 }

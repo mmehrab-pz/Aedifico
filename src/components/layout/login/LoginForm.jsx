@@ -15,17 +15,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useState } from "react";
+import useLogin from "@/hooks/auth/useLogin";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginForm() {
+  const router = useRouter();
+  const { login, loading, error } = useLogin();
+  const [showPassword, setShowPassword] = useState(false);
   const [data, setData] = useState({
     email: "",
     password: "",
   });
 
-const loginSubmit = ()=>{
-  console.log(data);
-  
-}
+  const loginSubmit = async (event) => {
+    event.preventDefault();
+
+    const result = await login({
+      email: data.email.trim(),
+      password: data.password,
+    });
+
+    if (result.error) {
+      toast.error(result.error, {
+        position: "top-center",
+      });
+
+      return;
+    }
+
+    setData({
+      email: "",
+      password: "",
+    });
+
+    toast.success("Login was successful.", {
+      position: "top-center",
+    });
+
+    router.push("/");
+  };
 
   return (
     <div
@@ -35,7 +64,7 @@ const loginSubmit = ()=>{
     >
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2 ">
-          <form className="p-6 md:p-8">
+          <form onSubmit={loginSubmit} className="p-6 md:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Welcome back</h1>
@@ -43,17 +72,28 @@ const loginSubmit = ()=>{
                   Login to your Acme Inc account
                 </p>
               </div>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                onClick={() =>
+                  setData({ email: "Admin@gmail.co", password: "12345678" })
+                }
+              >
+                Auto fill
+              </Button>
               <Field>
                 <FieldLabel htmlFor="identifier">Email</FieldLabel>
                 <Input
                   onChange={(e) =>
                     setData((prev) => ({
                       ...prev,
-                      email: e.target.value
+                      email: e.target.value,
                     }))
                   }
                   id="identifier"
                   type="email"
+                  value={data.email}
                   name="identifier"
                   required
                 />
@@ -75,23 +115,36 @@ const loginSubmit = ()=>{
                     Forgot your password?
                   </a>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  required
-                  name="password"
-                  onChange={(e) =>
-                    setData((prev) => ({
-                      ...prev,
-                      password: e.target.value
-                    }))
-                  }
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    name="password"
+                    value={data.password}
+                    className="pr-10"
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        password: e.target.value,
+                      }))
+                    }
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-controls="password"
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((previous) => !previous)}
+                    className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-lg"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </Field>
               <Field>
-                <Button type="submit" onClick={loginSubmit}>
-                  {/* {loading ? "Logging in..." : "Login"} */}
-                  Login
+                <Button type="submit" disabled={loading}>
+                  {loading ? "Signing in..." : "Login"}
                 </Button>
               </Field>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
