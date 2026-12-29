@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function ConnectForm() {
   return (
-    <section aria-labelledby="message-heading" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+    <section aria-labelledby="message-heading" className="rounded-2xl border border-white/10 bg-white/4 p-5 sm:p-7">
       <div className="mb-6">
         <h2 id="message-heading" className="text-xl font-medium">Send a message</h2>
         <p className="mt-1 text-sm text-white/50">Form preview — messaging is not available yet.</p>

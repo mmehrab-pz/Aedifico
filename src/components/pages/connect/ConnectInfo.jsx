@@ -36,7 +36,7 @@ export default function ConnectInfo() {
               type="button"
               onClick={() => copyText(item.content)}
               aria-label={`Copy ${item.content}`}
-              className="group flex w-full items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-sm text-white/80 transition-colors hover:border-[#99ff00]/30 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#99ff00]"
+              className="group flex w-full items-center gap-4 rounded-xl border border-white/10 bg-white/3 px-4 py-3 text-left text-sm text-white/80 transition-colors hover:border-[#99ff00]/30 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#99ff00]"
             >
               <Icon className="h-4 w-4 shrink-0 text-[#99ff00]" aria-hidden="true" />
               <span className="min-w-0 flex-1 break-all">{item.content}</span>
