@@ -1,45 +1,40 @@
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import React from "react";
 
 export default function ConnectForm() {
   return (
-    <form action="#">
-      <FieldSet>
-        <FieldGroup className={'flex flex-col gap-5'}>
-          <div className="flex gap-2.5">
+    <section aria-labelledby="message-heading" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+      <div className="mb-6">
+        <h2 id="message-heading" className="text-xl font-medium">Send a message</h2>
+        <p className="mt-1 text-sm text-white/50">Form preview — messaging is not available yet.</p>
+      </div>
+      <div>
+        <FieldGroup className="gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field>
-              <FieldLabel className={"capitalize"}>first name</FieldLabel>
-              <Input
-                id="fName"
-                type="text"
-                placeholder="mehrab"
-                className={"capitalize placeholder:capitalize"}
-              />
+              <FieldLabel htmlFor="first-name">First name</FieldLabel>
+              <Input id="first-name" placeholder="First name" />
             </Field>
             <Field>
-              <FieldLabel className={"capitalize"}>last name</FieldLabel>
-              <Input
-                id="lName"
-                type="text"
-                placeholder="pourzakaria"
-                className={"capitalize placeholder:capitalize"}
-              />
+              <FieldLabel htmlFor="last-name">Last name</FieldLabel>
+              <Input id="last-name" placeholder="Last name" />
             </Field>
           </div>
           <Field>
-            <FieldLabel className={"capitalize"}>email</FieldLabel>
-            <Input id="email" type="email" placeholder="example@gmail.com" />
+            <FieldLabel htmlFor="contact-email">Email</FieldLabel>
+            <Input id="contact-email" type="email" placeholder="you@example.com" />
           </Field>
           <Field>
-            <FieldLabel className={"capitalize"}>email</FieldLabel>
-            <Textarea className="resize-none" placeholder="Add any additional comments"/> 
+            <FieldLabel htmlFor="message">Message</FieldLabel>
+            <Textarea id="message" className="min-h-28 resize-none" placeholder="Tell us what’s on your mind..." />
           </Field>
         </FieldGroup>
-      </FieldSet>
-      <Button className={'bg-[#99ff00] w-full capitalize mt-5 hover:bg-[#375c00] hover:text-white/90'}>send</Button>
-    </form>
+        <Button type="button" disabled className="mt-5 w-full bg-[#99ff00] text-black">
+          Send message
+        </Button>
+      </div>
+    </section>
   );
 }
