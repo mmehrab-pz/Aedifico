@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
@@ -16,8 +17,36 @@ import { toast } from "sonner";
 import { useState } from "react";
 import useRegister from "@/hooks/auth/useRegister";
 
+function validateRegistration(data) {
+  const errors = {};
+  const email = data.email.trim();
+  const username = data.username.trim();
+
+  if (!email) errors.email = "Enter your email address.";
+  else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (!username) errors.username = "Enter a username.";
+  else if (username.length < 3 || username.length > 30) {
+    errors.username = "Username must be between 3 and 30 characters.";
+  }
+
+  if (!data.password) errors.password = "Enter a password.";
+  else if (data.password.length < 8) {
+    errors.password = "Password must be at least 8 characters long.";
+  }
+
+  if (!data.cPassword) errors.cPassword = "Confirm your password.";
+  else if (data.password !== data.cPassword) {
+    errors.cPassword = "Passwords do not match.";
+  }
+
+  return errors;
+}
+
 export default function RegisterForm() {
-  const { register, loading, error } = useRegister();
+  const { register, loading } = useRegister();
   const router = useRouter();
   const [data, setData] = useState({
     email: "",
@@ -25,14 +54,25 @@ export default function RegisterForm() {
     password: "",
     cPassword: "",
   });
+  const [touched, setTouched] = useState({});
+  const errors = validateRegistration(data);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setData((previous) => ({ ...previous, [name]: value }));
+  };
+
+  const handleBlur = (event) => {
+    const { name } = event.target;
+    setTouched((previous) => ({ ...previous, [name]: true }));
+  };
 
   const regSubmit = async (event) => {
     event.preventDefault();
-    if (data.password !== data.cPassword) {
-      toast.error("The password and its confirmation do not match.", {
-        position: "top-center",
-      });
-
+    if (loading) return;
+    if (Object.keys(errors).length > 0) {
+      setTouched({ email: true, username: true, password: true, cPassword: true });
+      event.currentTarget.elements.namedItem(Object.keys(errors)[0])?.focus();
       return;
     }
 
@@ -50,8 +90,6 @@ export default function RegisterForm() {
       return;
     }
 
-    console.log("Account created:", result.data);
-
     toast.success("Account created.", {
       position: "top-center",
     });
@@ -61,6 +99,7 @@ export default function RegisterForm() {
       password: "",
       cPassword: "",
     });
+    setTouched({});
 
     router.push("/login");
   };
@@ -72,7 +111,7 @@ export default function RegisterForm() {
     >
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <form onSubmit={regSubmit} className="p-6 md:p-8">
+          <form onSubmit={regSubmit} noValidate className="p-6 md:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Create your account</h1>
@@ -81,18 +120,17 @@ export default function RegisterForm() {
                 </p>
               </div>
 
-              <Field>
+              <Field data-invalid={!!(touched.email && errors.email)}>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
-                  onChange={(e) =>
-                    setData((prev) => ({
-                      ...prev,
-                      email: e.target.value,
-                    }))
-                  }
+                  onChange={handleChange}
+                  onBlur={handleBlur}
                   id="email"
                   type="email"
                   name="email"
+                  autoComplete="email"
+                  aria-invalid={!!(touched.email && errors.email)}
+                  aria-describedby={touched.email && errors.email ? "email-error" : undefined}
                   value={data.email}
                   placeholder="m@example.com"
                   required
@@ -101,60 +139,60 @@ export default function RegisterForm() {
                   We'll use this to contact you. We will not share your email
                   with anyone else.
                 </FieldDescription>
+                {touched.email && <FieldError id="email-error">{errors.email}</FieldError>}
               </Field>
-              <Field>
+              <Field data-invalid={!!(touched.username && errors.username)}>
                 <FieldLabel htmlFor="name">Username</FieldLabel>
                 <Input
-                  onChange={(e) =>
-                    setData((prev) => ({
-                      ...prev,
-                      username: e.target.value,
-                    }))
-                  }
+                  onChange={handleChange}
+                  onBlur={handleBlur}
                   id="name"
                   type="text"
                   name="username"
+                  aria-invalid={!!(touched.username && errors.username)}
+                  aria-describedby={touched.username && errors.username ? "username-error" : undefined}
                   value={data.username}
                   placeholder="Medivh"
                   required
                 />
+                {touched.username && <FieldError id="username-error">{errors.username}</FieldError>}
               </Field>
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
-                  <Field>
+                  <Field data-invalid={!!(touched.password && errors.password)}>
                     <FieldLabel htmlFor="password">Password</FieldLabel>
                     <Input
-                      onChange={(e) =>
-                        setData((prev) => ({
-                          ...prev,
-                          password: e.target.value,
-                        }))
-                      }
+                      onChange={handleChange}
+                      onBlur={handleBlur}
                       id="password"
                       type="password"
                       value={data.password}
                       required
                       name="password"
+                      autoComplete="new-password"
+                      aria-invalid={!!(touched.password && errors.password)}
+                      aria-describedby={touched.password && errors.password ? "password-error" : undefined}
                     />
+                    {touched.password && <FieldError id="password-error">{errors.password}</FieldError>}
                   </Field>
 
-                  <Field>
+                  <Field data-invalid={!!(touched.cPassword && errors.cPassword)}>
                     <FieldLabel htmlFor="confirm-password">
                       Confirm Password
                     </FieldLabel>
                     <Input
-                      onChange={(e) =>
-                        setData((prev) => ({
-                          ...prev,
-                          cPassword: e.target.value,
-                        }))
-                      }
+                      onChange={handleChange}
+                      onBlur={handleBlur}
                       id="confirm-password"
                       value={data.cPassword}
                       type="password"
                       required
-                      name="confirmPassword"
+                      name="cPassword"
+                      autoComplete="new-password"
+                      aria-invalid={!!(touched.cPassword && errors.cPassword)}
+                      aria-describedby={touched.cPassword && errors.cPassword ? "confirm-password-error" : undefined}
                     />
+                    {touched.cPassword && <FieldError id="confirm-password-error">{errors.cPassword}</FieldError>}
                   </Field>
                 </Field>
 
