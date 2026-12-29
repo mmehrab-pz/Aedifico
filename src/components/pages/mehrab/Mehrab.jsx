@@ -23,7 +23,7 @@ export default function Mehrab() {
           <h1 className="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
             Hey, I’m <span className="test">Mehrab.</span>
           </h1>
-          <p className="mt-3 text-sm uppercase tracking-[0.2em] text-white/50">Mehrab Poorzakaria</p>
+          <p className="mt-3 text-sm uppercase tracking-[0.2em] text-white/50">Mehrab Pourzakaria</p>
           <p className="mt-6 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
             I’m a developer who enjoys turning ideas into thoughtful digital experiences.
             Aedifico is one of the projects I’m building as I explore the world of web development.
