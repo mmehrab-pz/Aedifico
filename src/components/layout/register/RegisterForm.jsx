@@ -1,6 +1,5 @@
 "use client";
-
-import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -14,8 +13,57 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useState } from "react";
+import useRegister from "@/hooks/auth/useRegister";
 
 export default function RegisterForm() {
+  const { register, loading, error } = useRegister();
+  const router = useRouter();
+  const [data, setData] = useState({
+    email: "",
+    username: "",
+    password: "",
+    cPassword: "",
+  });
+
+  const regSubmit = async (event) => {
+    event.preventDefault();
+    if (data.password !== data.cPassword) {
+      toast.error("The password and its confirmation do not match.", {
+        position: "top-center",
+      });
+
+      return;
+    }
+
+    const result = await register({
+      email: data.email.trim(),
+      username: data.username.trim(),
+      password: data.password,
+    });
+
+    if (result.error) {
+      toast.error(result.error, {
+        position: "top-center",
+      });
+
+      return;
+    }
+
+    console.log("Account created:", result.data);
+
+    toast.success("Account created.", {
+      position: "top-center",
+    });
+    setData({
+      email: "",
+      username: "",
+      password: "",
+      cPassword: "",
+    });
+
+    router.push("/login");
+  };
   return (
     <div
       className={
@@ -24,7 +72,7 @@ export default function RegisterForm() {
     >
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <form className="p-6 md:p-8">
+          <form onSubmit={regSubmit} className="p-6 md:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Create your account</h1>
@@ -36,9 +84,16 @@ export default function RegisterForm() {
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
+                  onChange={(e) =>
+                    setData((prev) => ({
+                      ...prev,
+                      email: e.target.value,
+                    }))
+                  }
                   id="email"
                   type="email"
                   name="email"
+                  value={data.email}
                   placeholder="m@example.com"
                   required
                 />
@@ -50,9 +105,16 @@ export default function RegisterForm() {
               <Field>
                 <FieldLabel htmlFor="name">Username</FieldLabel>
                 <Input
+                  onChange={(e) =>
+                    setData((prev) => ({
+                      ...prev,
+                      username: e.target.value,
+                    }))
+                  }
                   id="name"
                   type="text"
                   name="username"
+                  value={data.username}
                   placeholder="Medivh"
                   required
                 />
@@ -62,8 +124,15 @@ export default function RegisterForm() {
                   <Field>
                     <FieldLabel htmlFor="password">Password</FieldLabel>
                     <Input
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          password: e.target.value,
+                        }))
+                      }
                       id="password"
                       type="password"
+                      value={data.password}
                       required
                       name="password"
                     />
@@ -74,7 +143,14 @@ export default function RegisterForm() {
                       Confirm Password
                     </FieldLabel>
                     <Input
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          cPassword: e.target.value,
+                        }))
+                      }
                       id="confirm-password"
+                      value={data.cPassword}
                       type="password"
                       required
                       name="confirmPassword"
@@ -88,9 +164,8 @@ export default function RegisterForm() {
               </Field>
 
               <Field>
-                <Button type="submit">
-                  {/* {loading ? "Creating..." : "Create Account"} */}
-                  Create Account
+                <Button type="submit" disabled={loading}>
+                  {loading ? "Creating..." : "Create Account"}
                 </Button>
               </Field>
 
