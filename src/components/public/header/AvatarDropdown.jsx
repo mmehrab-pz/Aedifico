@@ -15,7 +15,7 @@ import {
 import useAuth from "@/hooks/auth/useAuth";
 
 export function AvatarDropdown() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const name = user?.username?.trim() || "User";
   const initials = name.slice(0, 2).toUpperCase();
 
@@ -37,7 +37,11 @@ export function AvatarDropdown() {
           </AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={10} className="w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-[#111311]/95 p-2 text-white shadow-2xl backdrop-blur-xl">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={10}
+        className="w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-[#111311]/95 p-2 text-white shadow-2xl backdrop-blur-xl"
+      >
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex items-center gap-3 px-3 py-3 font-normal">
             <Avatar className="size-10 border border-[#99ff00]/20">
@@ -46,8 +50,14 @@ export function AvatarDropdown() {
               </AvatarFallback>
             </Avatar>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-medium text-white">{name}</span>
-              {user?.email && <span className="block truncate text-xs text-white/50">{user.email}</span>}
+              <span className="block truncate text-sm font-medium text-white">
+                {name}
+              </span>
+              {user?.email && (
+                <span className="block truncate text-xs text-white/50">
+                  {user.email}
+                </span>
+              )}
             </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="my-1 bg-white/10" />
@@ -62,7 +72,11 @@ export function AvatarDropdown() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator className="my-1 bg-white/10" />
-        <DropdownMenuItem variant="destructive" className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-red-400 focus:bg-red-400/10 focus:text-red-400">
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={logout}
+          className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-red-400 focus:bg-red-400/10 focus:text-red-400"
+        >
           <LogOut /> Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
