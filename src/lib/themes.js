@@ -379,6 +379,34 @@ function createTheme(name, preview, hue) {
   };
 }
 
+function createVividTheme(name, preview, hue, darkPrimary) {
+  const theme = createTheme(name, preview, hue);
+
+  return {
+    ...theme,
+    light: {
+      ...theme.light,
+      "--primary": preview,
+      "--ring": preview,
+      "--chart-1": preview,
+      "--sidebar-primary": preview,
+      "--sidebar-ring": preview,
+      "--accent": `oklch(0.9 0.075 ${hue})`,
+      "--sidebar-accent": `oklch(0.9 0.075 ${hue})`,
+    },
+    dark: {
+      ...theme.dark,
+      "--primary": darkPrimary,
+      "--ring": darkPrimary,
+      "--chart-1": darkPrimary,
+      "--sidebar-primary": darkPrimary,
+      "--sidebar-ring": darkPrimary,
+      "--accent": `oklch(0.32 0.09 ${hue})`,
+      "--sidebar-accent": `oklch(0.32 0.09 ${hue})`,
+    },
+  };
+}
+
 export const themes = {
   ...baseThemes,
   midnightOrbit: createTheme("Midnight Orbit", "#7c3aed", 295),
@@ -386,5 +414,9 @@ export const themes = {
   arcticAurora: createTheme("Arctic Aurora", "#0891b2", 205),
   solarFlare: createTheme("Solar Flare", "#d97706", 70),
   emberGlow: createTheme("Ember Glow", "#ea580c", 40),
+  electricViolet: createVividTheme("Electric Violet", "#7900d2", 300, "#d39bff"),
+  neonCherry: createVividTheme("Neon Cherry", "#c90070", 350, "#ff91c5"),
+  hyperBlue: createVividTheme("Hyper Blue", "#004dd4", 260, "#8db5ff"),
+  acidLime: createVividTheme("Acid Lime", "#397900", 135, "#a8ef36"),
 };
 

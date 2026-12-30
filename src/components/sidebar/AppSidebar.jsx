@@ -59,19 +59,7 @@ const data = {
   navMain: [
     {
       title: "Hotel Dashboard",
-      url: "#",
       icon: Hotel,
-      isActive: true,
-      items: [
-        {
-          title: "Dashboard",
-          url: "/dashboard/hotel-dashboard",
-        },
-        {
-          title: "Bookings",
-          url: "/dashboard/hotel-dashboard/bookings",
-        },
-      ],
     },
     {
       title: "Project Management",

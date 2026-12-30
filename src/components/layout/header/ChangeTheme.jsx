@@ -71,7 +71,11 @@ export default function ChangeTheme() {
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" sideOffset={8} className="min-w-37.5">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-37.5 overflow-y-auto"
+      >
         <DropdownMenuGroup>
           <DropdownMenuLabel>Theme Color</DropdownMenuLabel>
 
