@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import useAuth from "@/hooks/auth/useAuth";
+import Link from "next/link";
 
 export function AvatarDropdown() {
   const { user, logout } = useAuth();
@@ -64,7 +65,7 @@ export function AvatarDropdown() {
           <DropdownMenuItem className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-white/75 focus:bg-white/10 focus:text-white">
             <UserRound className="text-[#99ff00]" /> Profile
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-white/75 focus:bg-white/10 focus:text-white">
+          <DropdownMenuItem render={<Link href="/dashboard" />} className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-white/75 focus:bg-white/10 focus:text-white">
             <LayoutDashboard className="text-[#99ff00]" /> Dashboard
           </DropdownMenuItem>
           <DropdownMenuItem className="cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-white/75 focus:bg-white/10 focus:text-white">

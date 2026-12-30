@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Button } from "../ui/button";
 import useAuth from "@/hooks/auth/useAuth";
 
@@ -17,6 +18,7 @@ export default function Home() {
         {isLoading ? null : isAuthenticated ? (
           <Button
             size="lg"
+            nativeButton={false} render={<Link href="/dashboard" />}
             className="h-11 bg-[#99ff00] px-6 text-base capitalize text-black hover:bg-[#b3ff40]"
           >
             go to dashboard

@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+.dashboard-scroll {
+  scrollbar-color: var(--accent) var(--popover);
+  scrollbar-width: thin;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
