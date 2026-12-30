@@ -1,7 +1,9 @@
-'use client'
+"use client";
 import { Button } from "../ui/button";
+import useAuth from "@/hooks/auth/useAuth";
 
 export default function Home() {
+  const { isAuthenticated, isLoading } = useAuth();
   return (
     <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-10">
       <h1 className="text-center text-5xl font-medium leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-8xl">
@@ -12,9 +14,21 @@ export default function Home() {
         manage every page from a single powerful platform.
       </p>
       <div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
-        <Button size="lg" className="h-11 bg-[#99ff00] px-6 text-base capitalize text-black hover:bg-[#b3ff40]">
-          click to start
-        </Button>
+        {isLoading ? null : isAuthenticated ? (
+          <Button
+            size="lg"
+            className="h-11 bg-[#99ff00] px-6 text-base capitalize text-black hover:bg-[#b3ff40]"
+          >
+            go to dashboard
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="h-11 bg-[#99ff00] px-6 text-base capitalize text-black hover:bg-[#b3ff40]"
+          >
+            click to start
+          </Button>
+        )}
         <Button
           size="lg"
           variant="secondary"
