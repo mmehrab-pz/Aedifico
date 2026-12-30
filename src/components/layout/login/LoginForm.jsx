@@ -86,7 +86,7 @@ export default function LoginForm() {
                 variant="outline"
                 disabled={loading}
                 onClick={() =>
-                  setData({ email: "Admin@gmail.co", password: "12345678" })
+                  setData({ email: "Admin@gmail.com", password: "12345678" })
                 }
               >
                 Auto fill
